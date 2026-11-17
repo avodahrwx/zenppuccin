@@ -537,6 +537,9 @@ menupopup > menu[_moz-menuactive] {
  * floating glass level instead, like the open URL bar. Solid while Translucency is off.
  * The blur is always on: at rest it only blurs the flat sidebar, and it's already in place as
  * the cards fan out.
+ *
+ * The Zen Mediaflow mod marks the toolbar with mediaflow-expand="<mode>" and handles expansion
+ * itself, so the "Expand on hover" option steps aside wherever that attribute is present.
  */
 #zen-media-controls-toolbar {
   --zen-sidebar-notification-bg: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-media-glass, var(--ctp-glass))), transparent) !important;
@@ -547,9 +550,13 @@ menupopup > menu[_moz-menuactive] {
 }
 
 @media not -moz-pref("zenppuccin.media-expand", "never") {
-  #zen-media-controls-toolbar:hover {
+  #zen-media-controls-toolbar:not([mediaflow-expand]):hover {
     --ctp-media-glass: var(--ctp-glass-float);
   }
+}
+
+#zen-media-controls-toolbar[mediaflow-expand]:not([mediaflow-expand="never"]):hover {
+  --ctp-media-glass: var(--ctp-glass-float);
 }
 
 #zen-media-controls-toolbar .zen-media-card {
@@ -558,14 +565,14 @@ menupopup > menu[_moz-menuactive] {
 
 /* "Expand on hover" option, "After a pause": hovering on the way past doesn't open the cards */
 @media -moz-pref("zenppuccin.media-expand", "delay") {
-  #zen-media-controls-toolbar:hover :is(.show-on-hover, .zen-media-card) {
+  #zen-media-controls-toolbar:not([mediaflow-expand]):hover :is(.show-on-hover, .zen-media-card) {
     transition-delay: 0.5s !important;
   }
 }
 
 /* "Expand on hover" option, "Never": restate Zen's resting styles over its :hover rules */
 @media -moz-pref("zenppuccin.media-expand", "never") {
-  #zen-media-controls-toolbar:hover .show-on-hover {
+  #zen-media-controls-toolbar:not([mediaflow-expand]):hover .show-on-hover {
     max-height: 0 !important;
     padding: 0 6px !important;
     opacity: 0 !important;
@@ -573,7 +580,7 @@ menupopup > menu[_moz-menuactive] {
     pointer-events: none !important;
   }
 
-  #zen-media-controls-toolbar:hover .zen-media-card:not([zen-removing], [zen-hiding]) {
+  #zen-media-controls-toolbar:not([mediaflow-expand]):hover .zen-media-card:not([zen-removing], [zen-hiding]) {
     transform: translateY(
         calc(
           var(--zen-media-card-index, 0) * (100% + var(--zen-media-stack-gap)) -
