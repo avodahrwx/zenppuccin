@@ -34,13 +34,17 @@ Open the mod's options in Sine to choose:
 
 **Background**
 
-- **Translucency:** Off (default), Subtle, Medium or Strong. The sidebar and title area keep the flavor's colors, and the window backdrop shows through them, as with Zen's own transparency. It needs Mica on Windows 11, macOS, or Linux with Zen's transparency setting on. It has no effect when your system asks for reduced transparency, when the window is inactive on Windows, or in compact mode. See [Transparency settings](#transparency-settings).
+- **Translucency:** Off (default), Subtle, Medium or Strong. The sidebar and title area keep the flavor's colors, and the window backdrop shows through them, as with Zen's own transparency. The media player at the bottom of the sidebar turns more solid and blurs what's behind it whenever it covers your tabs, so it stays easy to read. It needs Mica on Windows 11, macOS, or Linux with Zen's transparency setting on. It has no effect when your system asks for reduced transparency, when the window is inactive on Windows, or in compact mode. See [Transparency settings](#transparency-settings).
 - **Keep Zen's space gradients:** keeps Zen's per-space gradient backgrounds instead of the theme's. While it's off, Zen's **Edit Theme** dialog has no visible effect.
 
 **Sidebar**
 
 - **Toolbar and sidebar icons:** the accent color (default) or the text color.
 - **Ring around Essentials tiles:** draws a thin ring around Essentials tiles.
+
+**Media controls**
+
+- **Expand on hover:** when the media player at the bottom of the sidebar shows the track title and progress bar, and fans out a stack of players. Right away (Zen's default), After a pause (half a second), or Never, which keeps just the playback buttons.
 
 ## Transparency settings
 
@@ -51,7 +55,7 @@ The Translucency option only decides how much of the flavor color covers the win
 | **Transparency effects** | Windows **Settings → Personalization → Colors** | Must be on, or Windows draws no backdrop and the option has no effect. |
 | `widget.windows.mica.toplevel-backdrop` | `about:config` | The Windows backdrop material. `2`, Zen's default, is Acrylic: frosted glass that blurs whatever is behind the window. `1` is Mica: a soft tint taken from your wallpaper, which barely looks transparent. |
 | `zen.theme.acrylic-sidebar` | `about:config` | Zen's own blur behind the sidebar, including the floating sidebar in compact mode. |
-| `zen.theme.acrylic-urlbar` | `about:config` | The same blur behind the open address bar. |
+| `zen.theme.acrylic-urlbar` | `about:config` | Blurs what's behind the open address bar. With Translucency on, the open address bar then lets some of it through, a little more at each level, and stays easy to read. With this setting off, the open address bar stays solid. |
 | `zen.widget.linux.transparency` | `about:config` | Turns on transparency on Linux. |
 
 Restart Zen after changing any of them.

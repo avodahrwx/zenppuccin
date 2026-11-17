@@ -87,5 +87,21 @@
     "property": "zenppuccin.essentials-ring",
     "label": "Ring around Essentials tiles",
     "defaultValue": false
+  },
+  {
+    "type": "separator",
+    "label": "Media controls"
+  },
+  {
+    "type": "dropdown",
+    "property": "zenppuccin.media-expand",
+    "label": "Expand on hover",
+    "defaultValue": "hover",
+    "options": [
+      { "label": "Right away (Zen default)", "value": "hover" },
+      { "label": "After a pause", "value": "delay" },
+      { "label": "Never", "value": "never" }
+    ],
+    "placeholder": false
   }
 ]

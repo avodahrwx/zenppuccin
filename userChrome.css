@@ -9,6 +9,7 @@
  *   zenppuccin.essentials-ring       true draws a 1px ring around Essentials tiles
  *   zenppuccin.translucency          off (default) | subtle | medium | strong: how much of the
  *                                    window backdrop shows through the sidebar and title area
+ *   zenppuccin.media-expand          hover (default) | delay | never: when media cards expand
  * Latte is used in light mode: Zen's browser appearance here, Website Appearance for about: pages.
  */
 
@@ -50,6 +51,11 @@
   --ctp-glass-sidebar: 1;
   /* Hover, pressed and selected fills never go more see-through than Subtle, so they stay visible */
   --ctp-glass-state: max(var(--ctp-glass), 0.6);
+  /*
+   * Surfaces that float over tabs or the page (open URL bar, expanded media cards). They always
+   * sit on a heavy blur, and keep far more of their color than the frame, so text stays readable.
+   */
+  --ctp-glass-float: 1;
 
   /* Window / sidebar background. Crust, like the title, tab and status bars in Catppuccin for Zed. */
   --ctp-frame: color-mix(in srgb, var(--ctp-crust) calc(100% * var(--ctp-glass)), transparent);
@@ -122,16 +128,16 @@
  */
 @media ((-moz-windows-mica) or (-moz-platform: macos) or ((-moz-platform: linux) and -moz-pref("zen.widget.linux.transparency"))) and (not (prefers-reduced-transparency: reduce)) {
   @media -moz-pref("zenppuccin.translucency", "subtle") {
-    :root { --ctp-glass: 0.6; --ctp-glass-sidebar: 0.3; }
+    :root { --ctp-glass: 0.6; --ctp-glass-sidebar: 0.3; --ctp-glass-float: 0.9; }
   }
 
   @media -moz-pref("zenppuccin.translucency", "medium") {
-    :root { --ctp-glass: 0.4; --ctp-glass-sidebar: 0.2; }
+    :root { --ctp-glass: 0.4; --ctp-glass-sidebar: 0.2; --ctp-glass-float: 0.82; }
   }
 
   /* Frosted glass: a faint flavor tint, mostly backdrop */
   @media -moz-pref("zenppuccin.translucency", "strong") {
-    :root { --ctp-glass: 0.2; --ctp-glass-sidebar: 0.1; }
+    :root { --ctp-glass: 0.2; --ctp-glass-sidebar: 0.1; --ctp-glass-float: 0.74; }
   }
 
   /*
@@ -142,6 +148,7 @@
     :root:-moz-window-inactive {
       --ctp-glass: 1;
       --ctp-glass-sidebar: 1;
+      --ctp-glass-float: 1;
     }
   }
 
@@ -152,6 +159,7 @@
   :root[zen-compact-mode="true"] {
     --ctp-glass: 1;
     --ctp-glass-sidebar: 1;
+    --ctp-glass-float: 1;
   }
 }
 
@@ -448,7 +456,17 @@ zen-workspace,
   outline-color: var(--ctp-surface1) !important;
 }
 
-/* Resting field on the glass; the open view above stays solid base */
+/*
+ * Open view with Zen's "zen.theme.acrylic-urlbar": Zen blurs behind it and reads this variable,
+ * so it takes the floating glass level (solid while Translucency is off).
+ */
+@media -moz-pref("zen.theme.acrylic-urlbar") {
+  #urlbar .urlbar-background {
+    --zen-urlbar-background-transparent: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-glass-float)), transparent) !important;
+  }
+}
+
+/* Resting field on the glass; the open view above stays base */
 #urlbar:not([breakout-extend]) .urlbar-background {
   --zen-urlbar-background-base: color-mix(in srgb, var(--ctp-surface0) calc(100% * var(--ctp-glass)), transparent) !important;
   --zen-urlbar-background-transparent: color-mix(in srgb, var(--ctp-surface0) calc(100% * var(--ctp-glass)), transparent) !important;
@@ -509,6 +527,62 @@ menupopup > menu[_moz-menuactive] {
 
 #zen-media-controls-toolbar #zen-media-progress-bar::-moz-range-progress {
   background: var(--ctp-accent) !important;
+}
+
+/*
+ * Media cards at the bottom of the sidebar. The toolbar keeps its resting height, so a card
+ * that grows on hover, and the cards that fan out from the stack, float over the tab list.
+ * With the frame's glass the tab titles show through them, so whenever cards can cover
+ * something (while hovered, and while older cards peek out behind the front one) they take the
+ * floating glass level instead, like the open URL bar. Solid while Translucency is off.
+ * The blur is always on: at rest it only blurs the flat sidebar, and it's already in place as
+ * the cards fan out.
+ */
+#zen-media-controls-toolbar {
+  --zen-sidebar-notification-bg: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-media-glass, var(--ctp-glass))), transparent) !important;
+}
+
+#zen-media-controls-toolbar:has(.zen-media-card[stacked-behind]:not([stack-overflow], [hidden])) {
+  --ctp-media-glass: var(--ctp-glass-float);
+}
+
+@media not -moz-pref("zenppuccin.media-expand", "never") {
+  #zen-media-controls-toolbar:hover {
+    --ctp-media-glass: var(--ctp-glass-float);
+  }
+}
+
+#zen-media-controls-toolbar .zen-media-card {
+  backdrop-filter: blur(24px) !important;
+}
+
+/* "Expand on hover" option, "After a pause": hovering on the way past doesn't open the cards */
+@media -moz-pref("zenppuccin.media-expand", "delay") {
+  #zen-media-controls-toolbar:hover :is(.show-on-hover, .zen-media-card) {
+    transition-delay: 0.5s !important;
+  }
+}
+
+/* "Expand on hover" option, "Never": restate Zen's resting styles over its :hover rules */
+@media -moz-pref("zenppuccin.media-expand", "never") {
+  #zen-media-controls-toolbar:hover .show-on-hover {
+    max-height: 0 !important;
+    padding: 0 6px !important;
+    opacity: 0 !important;
+    transform: translateY(1rem) !important;
+    pointer-events: none !important;
+  }
+
+  #zen-media-controls-toolbar:hover .zen-media-card:not([zen-removing], [zen-hiding]) {
+    transform: translateY(
+        calc(
+          var(--zen-media-card-index, 0) * (100% + var(--zen-media-stack-gap)) -
+            var(--zen-media-stack-peek) * var(--zen-media-card-peek-level, 0)
+        )
+      )
+      scale(calc(1 - 0.04 * var(--zen-media-card-peek-level, 0))) !important;
+    opacity: calc(1 - 0.3 * var(--zen-media-card-peek-level, 0)) !important;
+  }
 }
 
 #zenEditBookmarkPanelFaviconContainer {
