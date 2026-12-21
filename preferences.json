@@ -62,6 +62,34 @@
     "placeholder": false
   },
   {
+    "type": "dropdown",
+    "property": "zenppuccin.settings-translucency",
+    "label": "Translucency: Settings window",
+    "defaultValue": "same",
+    "options": [
+      { "label": "Same as browser", "value": "same" },
+      { "label": "Off", "value": "off" },
+      { "label": "Subtle", "value": "subtle" },
+      { "label": "Medium", "value": "medium" },
+      { "label": "Strong", "value": "strong" }
+    ],
+    "placeholder": false
+  },
+  {
+    "type": "dropdown",
+    "property": "zenppuccin.little-window-translucency",
+    "label": "Translucency: Little Zen",
+    "defaultValue": "same",
+    "options": [
+      { "label": "Same as browser", "value": "same" },
+      { "label": "Off", "value": "off" },
+      { "label": "Subtle", "value": "subtle" },
+      { "label": "Medium", "value": "medium" },
+      { "label": "Strong", "value": "strong" }
+    ],
+    "placeholder": false
+  },
+  {
     "type": "checkbox",
     "property": "zenppuccin.keep-space-gradients",
     "label": "Keep Zen's space gradients",

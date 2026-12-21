@@ -10,6 +10,10 @@
  *   zenppuccin.active-tab-bar        true (default): accent bar on the active tab; false hides it
  *   zenppuccin.translucency          off (default) | subtle | medium | strong: how much of the
  *                                    window backdrop shows through the sidebar and title area
+ *   zenppuccin.settings-translucency, zenppuccin.little-window-translucency
+ *                                    same (default) | off | subtle | medium | strong: the
+ *                                    Settings window's and Little Zen's own level; "same"
+ *                                    follows zenppuccin.translucency
  *   zenppuccin.media-expand          hover (default) | delay | never: when media cards expand
  * Latte is used in light mode: Zen's browser appearance here, Website Appearance for about: pages.
  */
@@ -116,6 +120,21 @@
   --zen-sidebar-notification-bg: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-glass)), transparent) !important;
   --zen-sidebar-themed-icon-fill: var(--ctp-subtext1) !important;
 
+  /* Raised buttons (Integrations panel, site data header): Zen 1.27 gives them their own grays */
+  --zen-raised-button-background: var(--ctp-surface0) !important;
+  --zen-raised-button-background-hover: var(--ctp-surface1) !important;
+
+  /*
+   * Page background behind the content area and Zen 1.27's per-page browser toolbar. The
+   * developer-mode stripe and dashed tab outline stay distinct: crust and peach.
+   */
+  --zen-browser-content-background: var(--ctp-base) !important;
+  --zen-browser-toolbar-text-color: var(--ctp-text) !important;
+  --zen-browser-toolbar-developer-background: var(--ctp-crust) !important;
+  --zen-browser-toolbar-developer-text-color: var(--ctp-text) !important;
+  --zen-developer-tab-outline-color: var(--ctp-peach) !important;
+  --zen-developer-tab-stripe-shadow: inset 0 0 0 2px var(--ctp-crust) !important;
+
   /* Attention dot on pinned tabs/buttons */
   --attention-dot-color: var(--ctp-accent) !important;
 }
@@ -151,11 +170,49 @@
   }
 
   /*
+   * Per-window levels: the Settings window and Little Zen each have their own Translucency
+   * option. "Same as browser" (default, or unset) leaves the levels above in place.
+   * Settings: --ctp-glass tints its sidebar, --ctp-glass-float its main pane, which is all text.
+   */
+  @media -moz-pref("zenppuccin.settings-translucency", "off") {
+    #zen-settings-window { --ctp-glass: 1; --ctp-glass-sidebar: 1; --ctp-glass-float: 1; }
+  }
+
+  @media -moz-pref("zenppuccin.little-window-translucency", "off") {
+    :root[zen-little-window] { --ctp-glass: 1; --ctp-glass-sidebar: 1; --ctp-glass-float: 1; --ctp-tab-selected: var(--ctp-surface0); }
+  }
+
+  @media -moz-pref("zenppuccin.settings-translucency", "subtle") {
+    #zen-settings-window { --ctp-glass: 0.6; --ctp-glass-sidebar: 0.3; --ctp-glass-float: 0.9; }
+  }
+
+  @media -moz-pref("zenppuccin.little-window-translucency", "subtle") {
+    :root[zen-little-window] { --ctp-glass: 0.6; --ctp-glass-sidebar: 0.3; --ctp-glass-float: 0.9; --ctp-tab-selected: var(--ctp-tab-selected-glass); }
+  }
+
+  @media -moz-pref("zenppuccin.settings-translucency", "medium") {
+    #zen-settings-window { --ctp-glass: 0.4; --ctp-glass-sidebar: 0.2; --ctp-glass-float: 0.82; }
+  }
+
+  @media -moz-pref("zenppuccin.little-window-translucency", "medium") {
+    :root[zen-little-window] { --ctp-glass: 0.4; --ctp-glass-sidebar: 0.2; --ctp-glass-float: 0.82; --ctp-tab-selected: var(--ctp-tab-selected-glass); }
+  }
+
+  @media -moz-pref("zenppuccin.settings-translucency", "strong") {
+    #zen-settings-window { --ctp-glass: 0.2; --ctp-glass-sidebar: 0.1; --ctp-glass-float: 0.74; }
+  }
+
+  @media -moz-pref("zenppuccin.little-window-translucency", "strong") {
+    :root[zen-little-window] { --ctp-glass: 0.2; --ctp-glass-sidebar: 0.1; --ctp-glass-float: 0.74; --ctp-tab-selected: var(--ctp-tab-selected-glass); }
+  }
+
+  /*
    * Windows drops the Mica/Acrylic backdrop behind an inactive window and shows a flat gray
    * instead, which washes the glass out. Go solid until the window is active again.
    */
   @media (-moz-windows-mica) {
-    :root:-moz-window-inactive {
+    :root:-moz-window-inactive,
+    #zen-settings-window:-moz-window-inactive {
       --ctp-glass: 1;
       --ctp-glass-sidebar: 1;
       --ctp-glass-float: 1;
@@ -260,6 +317,84 @@
     & label {
       color: var(--ctp-on-accent) !important;
     }
+  }
+}
+
+/*
+ * Settings window (Zen 1.27+): its own chrome document with its own --zen-settings-* tokens,
+ * neutral grays and the system AccentColor. Mapped to the palette here. Under Mica, the root is
+ * transparent and the sidebar and main pane take the glass levels (see Translucency above).
+ */
+#zen-settings-window {
+  color-scheme: var(--ctp-scheme) !important;
+
+  --zen-settings-background: var(--ctp-base) !important;
+  --zen-settings-main-mica-background: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-glass-float)), transparent) !important;
+  --zen-settings-sidebar-background: var(--ctp-mantle) !important;
+  --zen-settings-sidebar-translucent-background: color-mix(in srgb, var(--ctp-mantle) calc(100% * var(--ctp-glass)), transparent) !important;
+  /* Zen paints the translucent color twice (fill and inset shadow); once is enough */
+  --zen-settings-sidebar-tint-shadow: none !important;
+  --zen-settings-sidebar-border-color: var(--ctp-surface0) !important;
+  --zen-settings-sticky-background: var(--ctp-base) !important;
+  --zen-settings-dialog-backdrop: color-mix(in srgb, var(--ctp-crust) 60%, transparent) !important;
+
+  --zen-settings-card-background: var(--ctp-mantle) !important;
+  --zen-settings-win-card-background: var(--ctp-mantle) !important;
+  --zen-settings-win-card-border: var(--ctp-surface0) !important;
+  --zen-settings-win-tile-background: var(--ctp-mantle) !important;
+  --zen-settings-win-tile-selected-background: color-mix(in srgb, var(--ctp-accent) 15%, transparent) !important;
+  --zen-settings-hover-background: var(--ctp-surface0) !important;
+  --zen-settings-button-background: var(--ctp-surface0) !important;
+  --zen-settings-button-background-hover: var(--ctp-surface1) !important;
+  --zen-settings-primary-background-hover: color-mix(in srgb, var(--ctp-accent) 88%, var(--ctp-text)) !important;
+  --zen-settings-separator-color: var(--ctp-surface0) !important;
+  --zen-dialog-border-color: var(--ctp-surface0) !important;
+
+  --zen-settings-text-color: var(--ctp-text) !important;
+  --zen-settings-subtitle-color: var(--ctp-subtext1) !important;
+  --zen-settings-muted-color: var(--ctp-subtext0) !important;
+  --zen-settings-success-color: var(--ctp-green) !important;
+  --zen-settings-warning-color: var(--ctp-yellow) !important;
+  --zen-settings-heart-color: var(--ctp-red) !important;
+
+  --zen-settings-drop-before-shadow: inset 0 2px 0 var(--ctp-accent) !important;
+  --zen-settings-drop-after-shadow: inset 0 -2px 0 var(--ctp-accent) !important;
+  --zen-settings-art-key-face: linear-gradient(color-mix(in srgb, var(--ctp-accent) 35%, var(--ctp-base)), color-mix(in srgb, var(--ctp-accent) 60%, var(--ctp-base))) !important;
+  --zen-settings-art-key-edge: var(--ctp-accent) !important;
+  --zen-settings-art-key-color: var(--ctp-accent) !important;
+
+  /* Properties Zen sets straight to AccentColor */
+  & .zen-settings-category[aria-selected="true"],
+  & .zen-settings-button-primary:not(:hover) {
+    background: var(--ctp-accent) !important;
+    color: var(--ctp-on-accent) !important;
+  }
+
+  & .zen-settings-button-primary {
+    color: var(--ctp-on-accent) !important;
+  }
+
+  & .zen-settings-layout-option[aria-checked="true"] > img {
+    outline-color: var(--ctp-accent) !important;
+  }
+}
+
+/*
+ * Little Zen (Zen 1.27+): a browser window with the sidebar hidden, so the frame, URL bar and
+ * panels already follow the theme. These are its own pieces: the container pill, the
+ * "Open in space" button with its shortcut chip, and the intro card.
+ */
+:root[zen-little-window] {
+  --zen-little-window-container-background: var(--ctp-surface0) !important;
+  --zen-little-window-open-background: var(--ctp-mantle) !important;
+  --zen-little-window-open-color: var(--ctp-text) !important;
+  --zen-little-window-open-muted-color: var(--ctp-subtext0) !important;
+  --zen-little-window-open-space-color: var(--ctp-accent-ink) !important;
+  --zen-little-window-open-shortcut-color: var(--ctp-subtext0) !important;
+  --zen-little-window-open-shortcut-background: var(--ctp-surface0) !important;
+
+  & #zen-little-window-intro {
+    color: var(--ctp-on-accent) !important;
   }
 }
 
@@ -517,11 +652,35 @@ zen-workspace,
   color: var(--ctp-accent-ink) !important;
 }
 
+/*
+ * "Switch to tab:" label and the search mode pill ("Tabs", "Bookmarks", an engine) are siblings
+ * in the input row with no gap. Space them only when both are showing.
+ */
+#urlbar[searchmode][actiontype="switchtab"]:not([action-override]) #urlbar-label-box {
+  margin-inline-end: 6px !important;
+}
+
+/*
+ * Selected result. Zen 1.27 tints it from the space's generated color (or the system accent) and
+ * forces every child to white, so set the fill and all the text and icon colors back.
+ */
 .urlbarView-row[selected] {
-  .urlbarView-title,
-  .urlbarView-url,
-  .urlbarView-action {
+  background-color: var(--ctp-surface0) !important;
+
+  & *,
+  & .urlbarView-title-separator::before {
     color: var(--ctp-text) !important;
+  }
+
+  & .urlbarView-url,
+  & .urlbarView-action,
+  & .urlbarView-shortcutContent {
+    color: var(--ctp-accent-ink) !important;
+  }
+
+  & .urlbarView-favicon {
+    fill: var(--ctp-text) !important;
+    stroke: var(--ctp-text) !important;
   }
 }
 
@@ -534,6 +693,11 @@ panel {
   --panel-border-color: var(--ctp-surface0) !important;
   --panel-item-hover-bgcolor: var(--ctp-surface0) !important;
   --panel-item-active-bgcolor: var(--ctp-surface1) !important;
+  /*
+   * With Windows' Mica popups, Zen 1.27 paints nonnative menus and panels with this instead of
+   * --panel-background. Keep the flavor, at the floating glass level (solid without Translucency).
+   */
+  --zen-panel-translucent-background: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-glass-float)), transparent) !important;
 }
 
 menupopup > menuitem[_moz-menuactive],

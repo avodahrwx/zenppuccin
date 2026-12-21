@@ -35,6 +35,7 @@ Open the mod's options in Sine to choose:
 **Background**
 
 - **Translucency:** Off (default), Subtle, Medium or Strong. The sidebar and title area keep the flavor's colors, and the window backdrop shows through them, as with Zen's own transparency. The media player at the bottom of the sidebar turns more solid and blurs what's behind it whenever it covers your tabs, so it stays easy to read. It needs Mica on Windows 11, macOS, or Linux with Zen's transparency setting on. It has no effect when your system asks for reduced transparency, when the window is inactive on Windows, or in compact mode. See [Transparency settings](#transparency-settings).
+- **Translucency: Settings window** and **Translucency: Little Zen:** their own level, or **Same as browser** (default), which uses the Translucency option above. In Settings, the sidebar takes the level and the main pane stays more solid so text is easy to read. Both go solid in the same cases as the main window.
 - **Keep Zen's space gradients:** keeps Zen's per-space gradient backgrounds instead of the theme's. While it's off, Zen's **Edit Theme** dialog has no visible effect.
 
 **Sidebar**
