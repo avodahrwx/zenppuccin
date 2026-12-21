@@ -117,6 +117,16 @@ surface, tile, border, secondary text). Only seen once, so lowest priority.
 
 **12. Boosts:** mode button colors changed (`#fff`, `-warm`). Cosmetic.
 
+## Status
+
+Done in 6b4fa95: items 1–7 (Settings, Little Zen, per-window translucency, the URL bar row,
+raised buttons, Mica popups, content background and the per-page toolbar), plus a gap between
+the "Switch to tab" label and the search mode pill.
+Done after: split groups (the focused pane's tab is surface1 and keeps the accent bar),
+Integrations count pill, and the welcome screen (palette grays, accent ink).
+Skipped: Boosts mode buttons. They're a color picker, so their colors are the content.
+Still open: live checks (Plan step 6), and the six unread variables listed above.
+
 ## Plan
 
 1. **Settings window block** in userChrome.css, scoped to `#zen-settings-window`:

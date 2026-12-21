@@ -469,6 +469,41 @@ zen-workspace,
   }
 }
 
+/*
+ * Split groups in the tab list (Zen 1.27): the group takes the selected-tab fill when it holds
+ * the active tab; the focused pane's tab sits one step lighter, and keeps the accent bar.
+ */
+tab-group[split-view-group] {
+  --zen-split-view-active-tab-bg: var(--ctp-surface1) !important;
+
+  /* Zen fills every member of the active group; only the focused pane's tab keeps the fill */
+  &[hasactivetab] .tabbrowser-tab:not([visuallyselected]) > .tab-stack > .tab-background {
+    background-color: transparent !important;
+  }
+
+  /* Zen pads split members to 4px; leave room for the accent bar. All members, so none shift. */
+  & .tabbrowser-tab .tab-content {
+    padding-inline-start: 8px !important;
+  }
+}
+
+/* Integrations (Zen 1.27): the count pill on tabs, white/black in Zen */
+:root {
+  --zen-integrations-pill-background: var(--ctp-surface1) !important;
+  --zen-integrations-pill-color: var(--ctp-text) !important;
+}
+
+/* Welcome screen (Zen 1.27): its own neutral grays */
+#zen-welcome {
+  --zen-welcome-accent: var(--ctp-accent-ink) !important;
+  --zen-welcome-sidebar-bg: var(--ctp-mantle) !important;
+  --zen-welcome-content-bg: color-mix(in srgb, var(--ctp-base) 96%, transparent) !important;
+  --zen-welcome-surface-bg: var(--ctp-mantle) !important;
+  --zen-welcome-tile-bg: var(--ctp-surface0) !important;
+  --zen-welcome-border: var(--ctp-surface1) !important;
+  --zen-welcome-text-secondary: var(--ctp-subtext0) !important;
+}
+
 /* Essentials: base tiles that sit almost flush with the sidebar; the selected tile takes a soft accent tint */
 .tabbrowser-tab[zen-essential="true"] {
   --ctp-essential-bg: color-mix(in srgb, var(--ctp-base) calc(100% * var(--ctp-glass)), transparent);
