@@ -40,6 +40,7 @@ Open the mod's options in Sine to choose:
 **Sidebar**
 
 - **Toolbar and sidebar icons:** the accent color (default) or the text color.
+- **Accent bar on the active tab:** marks the active tab with a short accent bar at its left edge. On by default.
 - **Ring around Essentials tiles:** draws a thin ring around Essentials tiles.
 
 **Media controls**

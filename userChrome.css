@@ -7,6 +7,7 @@
  *   zenppuccin.icon-color            accent (default) | text: toolbar and sidebar icon color
  *   zenppuccin.latte-contrast        true: darker accent shades in Latte that pass WCAG contrast
  *   zenppuccin.essentials-ring       true draws a 1px ring around Essentials tiles
+ *   zenppuccin.active-tab-bar        true (default): accent bar on the active tab; false hides it
  *   zenppuccin.translucency          off (default) | subtle | medium | strong: how much of the
  *                                    window backdrop shows through the sidebar and title area
  *   zenppuccin.media-expand          hover (default) | delay | never: when media cards expand
@@ -56,6 +57,11 @@
    * sit on a heavy blur, and keep far more of their color than the frame, so text stays readable.
    */
   --ctp-glass-float: 1;
+  /*
+   * Active tab fill. Surface0 while solid; under glass a solid, accent-tinted crust, so the
+   * active tab reads as the one dark tile over the backdrop.
+   */
+  --ctp-tab-selected: color-mix(in srgb, var(--ctp-surface0) calc(100% * var(--ctp-glass-state)), transparent);
 
   /* Window / sidebar background. Crust, like the title, tab and status bars in Catppuccin for Zed. */
   --ctp-frame: color-mix(in srgb, var(--ctp-crust) calc(100% * var(--ctp-glass)), transparent);
@@ -127,17 +133,21 @@
  * Blur stays with Zen's own "zen.theme.acrylic-sidebar" pref.
  */
 @media ((-moz-windows-mica) or (-moz-platform: macos) or ((-moz-platform: linux) and -moz-pref("zen.widget.linux.transparency"))) and (not (prefers-reduced-transparency: reduce)) {
+  :root {
+    --ctp-tab-selected-glass: color-mix(in srgb, var(--ctp-accent) 12%, var(--ctp-crust));
+  }
+
   @media -moz-pref("zenppuccin.translucency", "subtle") {
-    :root { --ctp-glass: 0.6; --ctp-glass-sidebar: 0.3; --ctp-glass-float: 0.9; }
+    :root { --ctp-glass: 0.6; --ctp-glass-sidebar: 0.3; --ctp-glass-float: 0.9; --ctp-tab-selected: var(--ctp-tab-selected-glass); }
   }
 
   @media -moz-pref("zenppuccin.translucency", "medium") {
-    :root { --ctp-glass: 0.4; --ctp-glass-sidebar: 0.2; --ctp-glass-float: 0.82; }
+    :root { --ctp-glass: 0.4; --ctp-glass-sidebar: 0.2; --ctp-glass-float: 0.82; --ctp-tab-selected: var(--ctp-tab-selected-glass); }
   }
 
   /* Frosted glass: a faint flavor tint, mostly backdrop */
   @media -moz-pref("zenppuccin.translucency", "strong") {
-    :root { --ctp-glass: 0.2; --ctp-glass-sidebar: 0.1; --ctp-glass-float: 0.74; }
+    :root { --ctp-glass: 0.2; --ctp-glass-sidebar: 0.1; --ctp-glass-float: 0.74; --ctp-tab-selected: var(--ctp-tab-selected-glass); }
   }
 
   /*
@@ -149,6 +159,7 @@
       --ctp-glass: 1;
       --ctp-glass-sidebar: 1;
       --ctp-glass-float: 1;
+      --ctp-tab-selected: var(--ctp-surface0);
     }
   }
 
@@ -160,6 +171,7 @@
     --ctp-glass: 1;
     --ctp-glass-sidebar: 1;
     --ctp-glass-float: 1;
+    --ctp-tab-selected: var(--ctp-surface0);
   }
 }
 
@@ -303,7 +315,23 @@
 
 zen-workspace,
 .tabbrowser-tab {
-  --tab-background-color-selected: color-mix(in srgb, var(--ctp-surface0) calc(100% * var(--ctp-glass-state)), transparent) !important;
+  --tab-background-color-selected: var(--ctp-tab-selected) !important;
+}
+
+/*
+ * "Accent bar on the active tab" option: a short accent bar at the inline start of the row, in
+ * every mode, so the active tab is findable at a glance even when its fill is close to the
+ * sidebar's. On unless the pref is explicitly false, since Sine only writes a checkbox's default
+ * once its settings page is shown. Essentials tiles have their own accent tint (and optional
+ * ring), so they're left out.
+ */
+@media not -moz-pref("zenppuccin.active-tab-bar", false) {
+  .tabbrowser-tab[visuallyselected]:not([zen-essential="true"]) > .tab-stack > .tab-background {
+    background-image: linear-gradient(var(--ctp-accent-ink), var(--ctp-accent-ink)) !important;
+    background-size: 3px 60% !important;
+    background-position: left 1px center !important;
+    background-repeat: no-repeat !important;
+  }
 }
 
 /* Essentials: base tiles that sit almost flush with the sidebar; the selected tile takes a soft accent tint */

@@ -84,6 +84,12 @@
   },
   {
     "type": "checkbox",
+    "property": "zenppuccin.active-tab-bar",
+    "label": "Accent bar on the active tab",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
     "property": "zenppuccin.essentials-ring",
     "label": "Ring around Essentials tiles",
     "defaultValue": false
