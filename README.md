@@ -2,7 +2,7 @@
 
 # Zenppuccin
 
-A theme for [Zen Browser](https://zen-browser.app/), built on the [Catppuccin](https://catppuccin.com/) palettes and installable with the [Sine](https://github.com/CosmoCreeper/Sine) mod manager. It covers all four flavors, with your choice of accent color and optional translucency.
+A theme for [Zen Browser](https://zen-browser.app/), built on the [Catppuccin](https://catppuccin.com/) palettes and installable with the [Sine](https://github.com/CosmoCreeper/Sine) mod manager or by hand. It covers all four flavors, with your choice of accent color and optional translucency.
 
 This is not an official Catppuccin port.
 
@@ -15,16 +15,51 @@ This is not an official Catppuccin port.
 
 ## Install
 
-1. In Zen, open **Settings → Sine Mods**.
+You can install Zenppuccin with the Sine mod manager or by hand. Both use the same files.
+
+### With Sine
+
+1. Open `about:preferences` and select **Sine Mods**. From Zen 1.27, Zen's Settings window gets you there through **More Settings**.
 2. Paste this link into the install box and select **Install**:
 
    ```
-   https://github.com/simsrw73/zenppuccin
+   https://github.com/avodahrwx/zenppuccin
    ```
+
+### By hand
+
+This works without a mod manager. You set the options in `about:config` and update the files yourself.
+
+1. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
+2. Open `about:support` and select **Open Folder** next to **Profile Folder**. If the profile folder has no `chrome` folder, create one.
+3. Put the theme in `chrome/zenppuccin`. Either clone it:
+
+   ```
+   git clone https://github.com/avodahrwx/zenppuccin.git chrome/zenppuccin
+   ```
+
+   or download the ZIP from GitHub and extract it there, so that `chrome/zenppuccin/userChrome.css` exists.
+4. In the `chrome` folder, add this line to the top of `userChrome.css`, creating the file if it isn't there:
+
+   ```css
+   @import "zenppuccin/userChrome.css";
+   ```
+
+   Then add this line to the top of `userContent.css` in the same way:
+
+   ```css
+   @import "zenppuccin/userContent.css";
+   ```
+
+5. Restart Zen.
+
+To update, run `git pull` in `chrome/zenppuccin` or extract a newer ZIP over it, then restart Zen.
+
+Every option has a default, so the theme works before you set anything. To change an option, create the pref in `about:config` with the type and a value from the [preference names](#preference-names) table, then restart Zen.
 
 ## Options
 
-Open the mod's options in Sine to choose:
+Open the mod's options in Sine to choose, or set the prefs listed under [Preference names](#preference-names) if you installed by hand:
 
 **Colors**
 
@@ -48,9 +83,27 @@ Open the mod's options in Sine to choose:
 
 - **Expand on hover:** when the media player at the bottom of the sidebar shows the track title and progress bar, and fans out a stack of players. Right away (Zen's default), After a pause (half a second), or Never, which keeps just the playback buttons.
 
+### Preference names
+
+For a manual install, set these in `about:config`. Sine sets the same prefs from its options page.
+
+| Option | Pref | Type | Values (default first) |
+| --- | --- | --- | --- |
+| Accent color | `zenppuccin.accent` | String | `mauve`, `rosewater`, `flamingo`, `pink`, `red`, `maroon`, `peach`, `yellow`, `green`, `teal`, `sky`, `sapphire`, `blue`, `lavender` |
+| Dark mode flavor | `zenppuccin.dark-flavor` | String | `mocha`, `frappe`, `macchiato` |
+| Latte accents: high contrast | `zenppuccin.latte-contrast` | Boolean | `false`, `true` |
+| Translucency | `zenppuccin.translucency` | String | `off`, `subtle`, `medium`, `strong` |
+| Translucency: Settings window | `zenppuccin.settings-translucency` | String | `same`, `off`, `subtle`, `medium`, `strong` |
+| Translucency: Little Zen | `zenppuccin.little-window-translucency` | String | `same`, `off`, `subtle`, `medium`, `strong` |
+| Keep Zen's space gradients | `zenppuccin.keep-space-gradients` | Boolean | `false`, `true` |
+| Toolbar and sidebar icons | `zenppuccin.icon-color` | String | `accent`, `text` |
+| Accent bar on the active tab | `zenppuccin.active-tab-bar` | Boolean | `true`, `false` |
+| Ring around Essentials tiles | `zenppuccin.essentials-ring` | Boolean | `false`, `true` |
+| Expand on hover | `zenppuccin.media-expand` | String | `hover`, `delay`, `never` |
+
 ## Transparency settings
 
-The Translucency option only decides how much of the flavor color covers the window. What shows through comes from your system and from Zen's own settings, which aren't in Zen's Settings page:
+The Translucency option only decides how much of the flavor color covers the window. What shows through comes from your system and from Zen's own settings, which aren't in Zen's settings:
 
 | Setting | Where | What it does |
 | --- | --- | --- |
@@ -69,19 +122,19 @@ Zen has two separate light and dark settings, and the theme follows both:
 | Setting | What it changes | Where to find it |
 | --- | --- | --- |
 | **Browser appearance** | The browser window: sidebar, tabs, menus and address bar | Right-click the tab sidebar, select **Edit Theme**, and use the auto, light and dark icons at the top. |
-| **Website appearance** | Web pages and Zen's own pages, such as Settings and the new tab page | **Settings → Website appearance** |
+| **Website appearance** | Web pages and Zen's own pages, such as `about:` pages and the new tab page | `about:preferences` → **General** → **Website appearance** (from Zen's Settings window, **More Settings**) |
 
 ## Related
 
 Zenppuccin is the browser theme in my own setup. These are the projects around it:
 
-- **[dotfiles-windows](https://github.com/simsrw73/dotfiles-windows)**: My whole Windows setup, managed with chezmoi: `~/.config`, the PowerShell profile, apps, keys and secrets. The other projects here are either used by it or published from it.
-- **[catelier](https://github.com/simsrw73/catelier)**: A Catppuccin theme for the yasb status bar, in all four flavors with your choice of accent. It's the bar in w11dwm-config and dotfiles-windows.
-- **[w11dwm-config](https://github.com/simsrw73/w11dwm-config)**: The keyboard-driven tiling desktop (komorebi, AutoHotkey, yasb, Flow Launcher, wpm), copied out of dotfiles-windows to share and discuss. Its key bindings, app launcher and window switcher are built on Legend.ahk.
-- **[Legend.ahk](https://github.com/simsrw73/Legend.ahk)**: An AutoHotkey v2 library: an Alt+/ overlay of the shortcuts for the app you're in, which-key style chord menus, pickers and a window switcher. It runs the keys in w11dwm-config and dotfiles-windows.
-- **[DotForge](https://github.com/simsrw73/DotForge)**: A PowerShell module that installs and configures command-line tools: XDG paths, fzf pickers, completions, shell hooks. The PowerShell profile in dotfiles-windows loads it, and it sets up Starship to read the starship-p9cat config.
-- **[starship-p9cat](https://github.com/simsrw73/starship-p9cat)**: A Starship prompt in the powerlevel9k style, in Catppuccin colors. It's the prompt in dotfiles-windows, and a port of the CatPow theme from poshcat.omp.
-- **[poshcat.omp](https://github.com/simsrw73/poshcat.omp)**: Catppuccin themes for Oh My Posh, including CatPow, a powerlevel10k-style theme. It was my prompt before Starship; starship-p9cat carries CatPow over.
+- **[dotfiles-windows](https://github.com/avodahrwx/dotfiles-windows)**: My whole Windows setup, managed with chezmoi: `~/.config`, the PowerShell profile, apps, keys and secrets. The other projects here are either used by it or published from it.
+- **[catelier](https://github.com/avodahrwx/catelier)**: A Catppuccin theme for the yasb status bar, in all four flavors with your choice of accent. It's the bar in w11dwm-config and dotfiles-windows.
+- **[w11dwm-config](https://github.com/avodahrwx/w11dwm-config)**: The keyboard-driven tiling desktop (komorebi, AutoHotkey, yasb, Flow Launcher, wpm), copied out of dotfiles-windows to share and discuss. Its key bindings, app launcher and window switcher are built on Legend.ahk.
+- **[Legend.ahk](https://github.com/avodahrwx/Legend.ahk)**: An AutoHotkey v2 library: an Alt+/ overlay of the shortcuts for the app you're in, which-key style chord menus, pickers and a window switcher. It runs the keys in w11dwm-config and dotfiles-windows.
+- **[DotForge](https://github.com/avodahrwx/DotForge)**: A PowerShell module that installs and configures command-line tools: XDG paths, fzf pickers, completions, shell hooks. The PowerShell profile in dotfiles-windows loads it, and it sets up Starship to read the starship-p9cat config.
+- **[starship-p9cat](https://github.com/avodahrwx/starship-p9cat)**: A Starship prompt in the powerlevel9k style, in Catppuccin colors. It's the prompt in dotfiles-windows, and a port of the CatPow theme from poshcat.omp.
+- **[poshcat.omp](https://github.com/avodahrwx/poshcat.omp)**: Catppuccin themes for Oh My Posh, including CatPow, a powerlevel10k-style theme. It was my prompt before Starship; starship-p9cat carries CatPow over.
 
 ## Credits
 
