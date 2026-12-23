@@ -33,7 +33,7 @@ It's a single Sine mod with live options. Users pick the dark flavor and accent 
 
 ## Brand Commitments
 
-- Name: Zenppuccin. Author: simsrw73. Home: https://github.com/simsrw73/zenppuccin.
+- Name: Zenppuccin. Author: avodahrwx. Home: https://github.com/avodahrwx/zenppuccin.
 - Be faithful to the Catppuccin palette and its style guide, including which color fills which role (surfaces, overlays, text, accents).
 - Never present it as an official Catppuccin port. Credit Catppuccin and the catppuccin/zen-browser origin (MIT).
 

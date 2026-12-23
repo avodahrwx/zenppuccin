@@ -1,4 +1,4 @@
-![Zenppuccin logo: a smiling cat with a bow tie inside a ring of Catppuccin colors](images/zenppuccin.png)
+![Zen with Zenppuccin in Mocha with a mauve accent and translucency on, showing the sidebar, the active tab bar and the themed Settings window](images/zenppuccin.png)
 
 # Zenppuccin
 

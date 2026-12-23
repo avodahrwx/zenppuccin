@@ -2,15 +2,15 @@
   "id": "zenppuccin",
   "name": "Zenppuccin",
   "description": "A Catppuccin theme for Zen. Includes all four flavors, with your choice of accent color and optional translucency.",
-  "author": "simsrw73",
+  "author": "avodahrwx",
   "version": "1.2.0",
   "fork": [
     "zen"
   ],
   "ai": "yes",
-  "homepage": "https://github.com/simsrw73/zenppuccin",
-  "readme": "https://raw.githubusercontent.com/simsrw73/zenppuccin/main/README.md",
-  "image": "https://raw.githubusercontent.com/simsrw73/zenppuccin/main/images/zenppuccin.png",
+  "homepage": "https://github.com/avodahrwx/zenppuccin",
+  "readme": "https://raw.githubusercontent.com/avodahrwx/zenppuccin/main/README.md",
+  "image": "https://raw.githubusercontent.com/avodahrwx/zenppuccin/main/images/zenppuccin.png",
   "tags": [
     "catppuccin",
     "theme"
