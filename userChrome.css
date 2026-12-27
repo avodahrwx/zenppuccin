@@ -269,9 +269,13 @@
 
     & :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) {
       background-color: var(--ctp-frame) !important;
-      /* Stretch the band over the sidebar's side padding */
-      box-shadow: 0 0 0 var(--zen-toolbox-padding) var(--ctp-frame) !important;
-      clip-path: inset(0 calc(-1 * var(--zen-toolbox-padding))) !important;
+      /*
+       * Stretch the band over the sidebar's side padding, one shadow per side. Don't clip the bars:
+       * the library button's download badge and list stick out above the bottom one (issue #5).
+       */
+      box-shadow:
+        calc(-1 * var(--zen-toolbox-padding)) 0 0 var(--ctp-frame),
+        var(--zen-toolbox-padding) 0 0 var(--ctp-frame) !important;
     }
   }
 }
