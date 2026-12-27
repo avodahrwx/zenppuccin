@@ -3,7 +3,7 @@
   "name": "Zenppuccin",
   "description": "A Catppuccin theme for Zen. Includes all four flavors, with your choice of accent color and optional translucency.",
   "author": "avodahrwx",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "fork": [
     "zen"
   ],
