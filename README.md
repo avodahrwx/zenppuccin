@@ -2,9 +2,7 @@
 
 # Zenppuccin
 
-A theme for [Zen Browser](https://zen-browser.app/), built on the [Catppuccin](https://catppuccin.com/) palettes and installable with the [Sine](https://github.com/CosmoCreeper/Sine) mod manager or by hand. It covers all four flavors, with your choice of accent color and optional translucency.
-
-This is not an official Catppuccin port.
+A theme for [Zen Browser](https://zen-browser.app/), inspired by [Catppuccin's](https://catppuccin.com/) soothing palette, this theme prioritizes visual hierarchy, semantic color roles, and accessibility—ensuring a comfortable, high-legibility experience without sacrificing aesthetic warmth. It offers all four flavors, with your choice of accent color and optional translucency.
 
 ## Goals
 
